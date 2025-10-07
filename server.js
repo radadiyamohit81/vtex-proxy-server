@@ -11,6 +11,8 @@ app.use(express.json());
 
 // Health check endpoint
 app.get('/', (req, res) => {
+  console.log('[GET Request] Root endpoint (/) has been called');
+  
   res.json({
     status: 'running',
     service: 'VTEX Webhook Proxy',
@@ -20,6 +22,8 @@ app.get('/', (req, res) => {
 
 // Health check for monitoring
 app.get('/health', (req, res) => {
+  console.log('[GET Request] Health check endpoint (/health) has been called');
+  
   res.json({ status: 'healthy', timestamp: new Date().toISOString() });
 });
 
